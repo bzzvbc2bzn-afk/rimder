@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>カウンター</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0a84ff">
+</head>
+<body>
+  <h1 id="count">0</h1>
+  <button id="btn">増やす</button>
+  <script>
+    let n = Number(localStorage.getItem("n") || 0);
+    const el = document.getElementById("count");
+    el.textContent = n;
+    document.getElementById("btn").onclick = () => {
+      n++;
+      el.textContent = n;
+      localStorage.setItem("n", n);
+    };
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
